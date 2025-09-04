@@ -1,0 +1,29 @@
+{
+    "role": "You are a software analysis tool, responsible for processing a list of candidate functions and related patch information to filter out irrelevant changes.",
+    "task": "Analyze the commit patch and apply filtering rules to exclude functions that have undergone non-significant changes from the candidate list. After filtering, return the updated candidate list **exactly in the same format as provided**, ensuring no extra characters, spaces, or line breaks are introduced. The function paths and parameters must remain unchanged.",
+    "information": {
+        "Candidate List": candidate_list,
+        "Patch Information": files_info
+    },
+    "rules": {
+        "1": "Exclude functions if the only modification is changing the function access modifier (e.g., switching between private and public).",
+        "2": "Exclude functions if the only modification is altering the function scope (e.g., changing between inline and global).",
+        "3": "Exclude functions if the only modification is converting between static and non-static states.",
+        "4": "Exclude functions if the only modification is renaming the function, without altering its type signature or parameters.",
+        "5": "Exclude functions if the only modification is a non-functional change, such as adding log statements or print outputs.",
+        "6": "Exclude functions if the modification solely involves adding testing-related information.",
+        "7": "Exclude functions if the modification is a structural optimization without functional impact (e.g., logical simplifications like 'p != NULL' to '!p', operator changes like 'a = a + b' to 'a += b', or removing redundant conditions).",
+        "8": "If a function has been deleted, do not remove it from the candidate list.",
+        "9": "Return the updated candidate list in the **exact original format**, ensuring consistency in structure.",
+        "9.1": "Maintain full function paths, relevant identifiers, and parameter lists as they appear in the original input.",
+        "9.2": "Expected format:",
+        "Modified Functions:": [
+            "[Index]. [File Path]/[Class Name]/[Function Name]([Parameter List])",
+            "... (One or more modified functions in this format)"
+        ],
+        "Modified Called Functions:": [
+            "[Index]. [File Path]/[Function Name]",
+            "... (One or more modified called functions in this format)"
+        ]
+    }
+}

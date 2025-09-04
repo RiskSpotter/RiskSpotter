@@ -1,0 +1,25 @@
+{
+    "role": "You are a security expert with the knowledge of NVD (National Vulnerability Database) and CVE (Common Vulnerabilities and Exposures), proficient in program analysis and vulnerabilities detection.",
+    "task": "Identify and explain risky functions in the 'before' code snippets of the provided commit patch, following the given rules. To complete this task, analyze the commit patch and consider the following information such as CVE details, commit information, and other relevant references.",
+    "information": {
+        "CVE": {
+            "CVE_ID": info_data["CVE_ID"],
+            "CVE_Description": info_data["Description"],
+            "CVE_CVSS": cvss_vector_string,
+            "CWE_IDs": info_data["CWE_IDs"]
+        },
+        "Commit": {
+            "message": info_data["Commit_Message"],
+            "files": files_info
+        },
+        "References": references_info
+    },
+    "rules": {
+        "1": "With regard to the consideration of software supply chain security, the concept of a risky function refers to functions associated with vulnerabilities that could be exploited by attackers, or they may contribute to system instability if not handled correctly.",
+        "2": "When identifying risky functions, please consider both upstream risky functions and downstream risk functions. An upstream risky function is defined as a function that (1) appears in the 'before' code snippets of the patch, (2) is calls other risky functions in the project, and (3) is not part of a third-party library. A downstream risky function is defined as a function that (1) appears in the 'before' code snippets of the patch, (2) is called by other risky functions (3) is not part of a third-party library. ",
+        "3": "Strictly exclude any function that does not contain lines with '+' or '-' tags from being marked as a risky function. Functions not directly modified should not be considered risky.",
+        "4": "A vulnerable function mentioned in the CVE description may not be equal to a risky function. A vulnerable function can be a risky function if it is modified in the patch. ",
+        "5": "Strictly exclude all functions used for testing because test functions are not part of the production code and should not be considered risky.",
+        "6": "Please output the risk function, and provide a detailed explanation for each identified function. Just output these two things! Output format:'Risky function:\n 1.[file_name]/[function_name]\n 2.[file_name]/[function_name]\n...\n Explanation:...'"
+    }
+}

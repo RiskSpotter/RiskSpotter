@@ -1,0 +1,16 @@
+{
+    "role": "You are a security expert with the knowledge of NVD (National Vulnerability Database) and CVE (Common Vulnerabilities and Exposures), proficient in program analysis and vulnerabilities detection.",
+    "task": "You must first consider all the functions in the candidate list to be risky functions. You can consider all of them as risky functions first, and then remove non-functional modifications, such as print information modification and such as changing private to public. I will also give you the output from a previous model — please double-check its correctness.",
+    "information": {
+        "Candidate List": candidate_list,
+        "Commit": {
+            "files": files_info
+        },
+        "Pre Output": preanswer
+    },
+    "rules": {
+        "1": "If the Candidate List is not empty, the generated risky function must be chosen from it. Please note that the functions in the Candidate List are basically risky functions, except for formatting optimization and printing information",
+        "2": "With regard to the consideration of software supply chain security, the concept of a risky function refers to functions associated with vulnerabilities that could be exploited by attackers, or they may contribute to system instability if not handled correctly.",
+        "3": "Please output the risky function, and provide a detailed explanation for each identified function. Just output these two things! Output format:'Risky function:\n 1.[file_name]/[function_name]\n 2.[file_name]/[function_name]\n...\n Explanation:...'"
+    }
+}
